@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>ProSaudiCV — 100 Template Builder</title>
+
+<!-- Google fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+
+<!-- FontAwesome for icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<link rel="stylesheet" href="styles.css">
+
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="brand">
+    <img id="siteLogo" src="assets/logo.jpg" alt="ProSaudiCV logo" onerror="this.style.display='none'">
+    <div>
+      <h1 id="siteTitle">Pro Saudi CV</h1>
+      <div class="small" id="siteTag">منشئ السيرة الاحترافي للسعودية ومصر</div>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="langbtn" id="langToggle">EN</button>
+    <button class="btn" id="createBtn" onclick="gotoCreate()"><i class="fa fa-plus"></i> <span data-i18n="create">إنشاء سيرة ذاتية</span></button>
+  </div>
+</header>
+
+<!-- MAIN -->
+<div class="container">
+  <div class="main">
+    <!-- LEFT: filters / info -->
+    <aside class="sidebar">
+      <h3 data-i18n="filters">تصفية القوالب</h3>
+      <div class="small" style="margin-top:6px" data-i18n="filters_hint">اختر تخطيطًا أو لونًا لمعاينة التنسيقات</div>
+
+      <div style="margin-top:12px">
+        <label class="small" data-i18n="layout">التخطيط</label>
+        <select id="layoutFilter" class="input" onchange="renderGrid()">
+          <option value="">— الكل —</option>
+          <option value="layout-1">Sidebar Left</option>
+          <option value="layout-2">Two Columns</option>
+          <option value="layout-3">Center Simple</option>
+        </select>
+      </div>
+
+      <div style="margin:8px 0 0 0;">
+        <label class="small" data-i18n="color">نغمة اللون</label>
+        <select id="colorFilter" class="input" onchange="renderGrid()">
+          <option value="">— الكل —</option>
+          <option value="blue">أزرق</option>
+          <option value="green">أخضر</option>
+          <option value="dark">داكن</option>
+          <option value="bw">أبيض/أسود</option>
+          <option value="purple">بنفسجي</option>
+        </select>
+      </div>
+
+      <hr style="margin:12px 0;border:none;border-top:1px solid #eef6f9">
+
+      <div>
+        <h4 data-i18n="about">عن الخدمة</h4>
+        <p class="small muted" style="line-height:1.5" data-i18n="about_text">بناء سيرة ذاتية احترافية قابلة للطباعة والتعديل بسهولة. يدعم العربية والإنجليزية.</p>
+      </div>
+
+      <hr style="margin:12px 0;border:none;border-top:1px solid #eef6f9">
+      <div class="small">
+        <div><a href="#" onclick="openPage('how')">كيفية كتابة سيرة ذاتية</a></div>
+        <div><a href="#" onclick="openPage('pricing')">التسعير</a></div>
+        <div><a href="#" onclick="openPage('contact')">اتصل بنا</a></div>
+      </div>
+    </aside>
+
+    <!-- CENTER: templates gallery -->
+    <section class="templatesPanel">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h3 data-i18n="chooseTemplate">اختر قالباً</h3>
+        <div class="small muted" id="templateCount">100 قوالب</div>
+      </div>
+
+      <div style="margin-top:10px">
+        <input id="searchInput" class="input" placeholder="ابحث باسم القالب أو المجال" oninput="renderGrid()" />
+      </div>
+
+      <div class="tpl-grid" id="tplGrid" style="margin-top:12px">
+        <!-- cards injected here -->
+      </div>
+    </section>
+
+    <!-- RIGHT: builder / preview -->
+    <aside class="rightpanel builder">
+      <div class="toolbar">
+        <div>
+          <strong data-i18n="editor">محرر السيرة</strong>
+          <div class="small muted" id="currentTemplateLabel">—</div>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="btn ghost" onclick="saveLocal()"><i class="fa fa-save"></i> <span data-i18n="save">حفظ</span></button>
+          <button class="btn" id="downloadBtn" onclick="attemptDownload()"><i class="fa fa-download"></i> <span data-i18n="download">تحميل PDF</span></button>
+        </div>
+      </div>
+
+      <!-- editable fields that will be used to fill the template; visible when template selected -->
+      <div id="editorArea">
+        <div class="small muted">اختر قالبًا من القائمة ليبدأ التحرير</div>
+      </div>
+
+      <hr style="margin:12px 0">
+
+      <div>
+        <strong data-i18n="preview">معاينة</strong>
+        <div style="margin-top:8px" id="previewArea">
+          <!-- preview HTML injected here -->
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<!-- PAYMENT OVERLAY (placeholder UI) -->
+<div id="payOverlay" class="pay-overlay hidden" style="display:none">
+  <div class="pay-card">
+    <h3 data-i18n="pay_title">الدفع قبل التحميل</h3>
+    <p class="small muted" data-i18n="pay_text">اختر طريقة الدفع المناسبة لبلدك. (واجهة تجريبية — الربط الحقيقى يتم في النسخة التالية)</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+      <button class="btn">Stripe</button>
+      <button class="btn">PayTabs</button>
+      <button class="btn">PayMob</button>
+      <button class="btn">STC Pay</button>
+    </div>
+    <div style="margin-top:12px;text-align:right">
+      <button class="btn ghost" onclick="closePay()">إلغاء</button>
+      <button class="btn" onclick="confirmPay()">تأكيد وفتح التحميل</button>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div style="display:flex;justify-content:center;gap:18px;flex-wrap:wrap">
+    <a href="#" onclick="openPage('about')">من نحن</a>
+    <a href="#" onclick="openPage('pricing')">التسعير</a>
+    <a href="#" onclick="openPage('templates')">قوالب</a>
+    <a href="#" onclick="openPage('how')">كيفية كتابة سيرة ذاتية</a>
+    <a href="#" onclick="openPage('contact')">اتصل بنا</a>
+    <a href="#" onclick="openPage('privacy')">الخصوصية</a>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
